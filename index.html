@@ -17,11 +17,12 @@
   <div id="map"></div>
   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
   <script>
-    // Parse lat/lon from URL
+    // Parse query parameters
     const params = new URLSearchParams(window.location.search);
     const lat = parseFloat(params.get("lat")) || 0;
     const lon = parseFloat(params.get("lon")) || 0;
     const zoom = parseInt(params.get("zoom")) || 13;
+    const label = params.get("label") || `Lat: ${lat}, Lon: ${lon}`;
 
     // Create the map
     const map = L.map("map").setView([lat, lon], zoom);
@@ -29,9 +30,9 @@
       maxZoom: 19,
     }).addTo(map);
 
-    // Add marker if lat/lon are valid
+    // Add marker with label
     if (!isNaN(lat) && !isNaN(lon)) {
-      L.marker([lat, lon]).addTo(map).bindPopup(`Lat: ${lat}, Lon: ${lon}`).openPopup();
+      L.marker([lat, lon]).addTo(map).bindPopup(decodeURIComponent(label)).openPopup();
     }
   </script>
 </body>
