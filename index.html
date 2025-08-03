@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Map Marker</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+  <style>
+    #map { height: 100vh; width: 100vw; margin: 0; padding: 0; }
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Parse lat/lon from URL
+    const params = new URLSearchParams(window.location.search);
+    const lat = parseFloat(params.get("lat")) || 0;
+    const lon = parseFloat(params.get("lon")) || 0;
+    const zoom = parseInt(params.get("zoom")) || 13;
+
+    // Create the map
+    const map = L.map("map").setView([lat, lon], zoom);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+    }).addTo(map);
+
+    // Add marker if lat/lon are valid
+    if (!isNaN(lat) && !isNaN(lon)) {
+      L.marker([lat, lon]).addTo(map).bindPopup(`Lat: ${lat}, Lon: ${lon}`).openPopup();
+    }
+  </script>
+</body>
+</html>
